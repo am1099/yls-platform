@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('tariffs', function (Blueprint $table) {
+            if (! Schema::hasColumn('tariffs', 'card_media_asset_id')) {
+                $table
+                    ->foreignId('card_media_asset_id')
+                    ->nullable()
+                    ->after('yacht_id')
+                    ->constrained('media_assets')
+                    ->nullOnDelete();
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('tariffs', function (Blueprint $table) {
+            if (Schema::hasColumn('tariffs', 'card_media_asset_id')) {
+                $table->dropConstrainedForeignId('card_media_asset_id');
+            }
+        });
+    }
+};
